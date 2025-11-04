@@ -1,0 +1,41 @@
+[tool.poetry]
+name = "graphql-playground"
+version = "0.1.0"
+description = ""
+authors = ["ShipItParrot <shipitparrot@gmail.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.10"
+
+# Strawberry is the GraphQL framework used to define schemas (queries, mutations, types)
+# and to provide a GraphQL execution engine compatible with Python type hints.
+strawberry-graphql = "^0.284.1"
+
+# FastAPI is the ASGI web framework used to expose the GraphQL API over HTTP.
+# It provides routing, request handling, middleware, and dependency-injection support.
+fastapi = "^0.121.0"
+
+# Pydantic provides data validation and structured data models.
+# Strawberry integrates smoothly with Pydantic when input/output models need strict validation.
+pydantic = "^2.12.3"
+
+# Uvicorn is an ASGI server that runs the FastAPI application.
+# It provides the event loop, request handling, and async server implementation.
+uvicorn = "^0.38.0"
+
+[tool.poetry.group.dev.dependencies]
+mypy = "^1.18.2"
+ruff = "^0.14.3"
+black = "^25.9.0"
+pytest = "^8.4.2"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.mypy]
+# Only analyze code inside src/
+packages = ["src"]
+# Ensure mypy doesn't search project root
+explicit_package_bases = true
